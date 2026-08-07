@@ -1,0 +1,117 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}
+Create User | Modern UI
+{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-9">
+            <div class="card shadow-sm border-0 rounded-4">
+                <div class="card-header bg-primary text-white p-4 rounded-top-4">
+                    <h3 class="mb-0 fw-bold">Create New User</h3>
+                    <p class="mb-0 text-white-50 small">Fill in the details to add a new account manually.</p>
+                </div>
+                <div class="card-body p-4 p-md-5">
+                    
+                    <form method="POST">
+                        {% csrf_token %}
+
+                        <!-- Section: Credentials & Personal Information -->
+                        <h5 class="fw-bold text-dark border-bottom pb-2 mb-3">Authentication & Personal Details</h5>
+                        <div class="row">
+                            <div class="col-md-3 mb-3">
+                                <label class="form-label fw-semibold small text-muted">Title</label>
+                                <select class="form-select" name="title" required>
+                                    <option value="Mr">Mr</option>
+                                    <option value="Mrs">Mrs</option>
+                                    <option value="Ms">Ms</option>
+                                    <option value="Dr">Dr</option>
+                                </select>
+                            </div>
+                            <div class="col-md-9 mb-3">
+                                <label class="form-label fw-semibold small text-muted">Full Name</label>
+                                <input type="text" class="form-control" name="name" required>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-semibold small text-muted">Email Address</label>
+                                <input type="email" class="form-control" name="email" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-semibold small text-muted">Password</label>
+                                <input type="password" class="form-control" name="password" required>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-semibold small text-muted">Mobile Number</label>
+                                <input type="text" class="form-control" name="phone" maxlength="10" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-semibold small text-muted">Occupation</label>
+                                <input type="text" class="form-control" name="occupation">
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-semibold small text-muted">Company Name</label>
+                                <input type="text" class="form-control" name="company_name">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-semibold small text-muted">Registration Number</label>
+                                <input type="text" class="form-control" name="registration_number">
+                            </div>
+                        </div>
+
+                        <!-- Section: Address Information -->
+                        <h5 class="fw-bold text-dark border-bottom pb-2 mb-3 mt-4">Address Information</h5>
+                        <div class="row">
+                            <div class="col-md-12 mb-3">
+                                <label class="form-label fw-semibold small text-muted">Street Address</label>
+                                <textarea class="form-control" rows="2" name="address"></textarea>
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <label class="form-label fw-semibold small text-muted">House / Flat / Company</label>
+                                <input type="text" class="form-control" name="house_flat_company">
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <label class="form-label fw-semibold small text-muted">Street</label>
+                                <input type="text" class="form-control" name="street">
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <label class="form-label fw-semibold small text-muted">Country</label>
+                                <input type="text" class="form-control" name="country">
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <label class="form-label fw-semibold small text-muted">State / Region</label>
+                                <input type="text" class="form-control" name="state_region">
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <label class="form-label fw-semibold small text-muted">City</label>
+                                <input type="text" class="form-control" name="city">
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <label class="form-label fw-semibold small text-muted">ZIP / Pincode</label>
+                                <input type="text" class="form-control" name="zip_pincode">
+                            </div>
+                        </div>
+
+                        <div class="d-flex justify-content-between align-items-center mt-4">
+                            <a href="{% url 'user_list' %}" class="btn btn-outline-secondary px-4">Cancel</a>
+                            <button type="submit" class="btn btn-primary px-4 fw-semibold shadow-sm">Create User</button>
+                        </div>
+                    </form>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

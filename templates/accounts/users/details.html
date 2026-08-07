@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}
+User Profile Details
+{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <div class="card shadow-sm border-0 rounded-4">
+                <div class="card-header bg-primary text-white p-4 rounded-top-4">
+                    <h3 class="mb-0 fw-bold">Account Profile</h3>
+                    <p class="mb-0 text-white-50 small">Manage and review your personal and professional registration
+                        details.</p>
+                </div>
+                <div class="card-body p-4 p-md-5">
+
+                    <!-- Personal Details -->
+                    <h5 class="fw-bold text-dark border-bottom pb-2 mb-3">Personal Information</h5>
+                    <div class="row mb-3">
+                        <div class="col-md-4 text-muted">Full Name:</div>
+                        <div class="col-md-8 fw-semibold">{{ user.title }} {{ user.name }}</div>
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col-md-4 text-muted">Email Address:</div>
+                        <div class="col-md-8 fw-semibold">{{ user.email }}</div>
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col-md-4 text-muted">Mobile Number:</div>
+                        <div class="col-md-8 fw-semibold">{{ user.phone }}</div>
+                    </div>
+
+                    <!-- Identification Details -->
+                    <h5 class="fw-bold text-dark border-bottom pb-2 mb-3 mt-4">Identification & Occupation</h5>
+                    <div class="row mb-3">
+                        <div class="col-md-4 text-muted">PAN Number:</div>
+                        <div class="col-md-8 fw-semibold text-uppercase">{{ user.pan|default:"Not Provided" }}</div>
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col-md-4 text-muted">Aadhaar Status:</div>
+                        <div class="col-md-8 fw-semibold text-success">
+                            {% if user.aadhar %} [Aadhaar Verified / Masked] {% else %} Not Provided {% endif %}
+                        </div>
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col-md-4 text-muted">Occupation:</div>
+                        <div class="col-md-8 fw-semibold">{{ user.occupation|default:"Not Provided" }}</div>
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col-md-4 text-muted">Company / Registration:</div>
+                        <div class="col-md-8 fw-semibold">{{ user.company_name|default:"N/A" }} 
+                            ({{ user.registration_number|default:"N/A" }})</div>
+                    </div>
+
+                    <!-- Address Information -->
+                    <h5 class="fw-bold text-dark border-bottom pb-2 mb-3 mt-4">Address Information</h5>
+                    <div class="row mb-3">
+                        <div class="col-md-4 text-muted">Street Address:</div>
+                        <div class="col-md-8 fw-semibold">{{ user.address|default:"Not Provided" }}</div>
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col-md-4 text-muted">Location Details:</div>
+                        <div class="col-md-8 fw-semibold">
+                            {{ user.house_flat_company }}, {{ user.street }}, {{ user.city }}, {{ user.state_region }} -
+                            {{ user.zip_pincode }}, {{ user.country }}
+                        </div>
+                    </div>
+                      <div class="d-flex justify-content-between align-items-center mt-4">
+                            <a href="{% url 'user_list' %}" class="btn btn-outline-secondary px-4">Back</a>
+                            
+                        </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

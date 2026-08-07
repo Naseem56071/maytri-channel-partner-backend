@@ -1,0 +1,155 @@
+{% extends "base.html" %}
+
+{% block title %}
+Users Directory
+{% endblock %}
+
+{% block page_title %}
+Users Management
+{% endblock %}
+
+{% block content %}
+<div class="container-fluid py-4">
+
+    <!-- Header Section -->
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+        <div>
+            <h2 class="fw-bold text-dark mb-1">Users Directory</h2>
+            <p class="text-muted mb-0 small">
+                Manage system accounts, assign roles, and perform administrative actions. 
+                <span class="badge bg-light text-dark border ms-2">Total: {{ total_users }}</span>
+            </p>
+        </div>
+        <a href="{% url 'create_user' %}" class="btn btn-primary d-inline-flex align-items-center gap-2 shadow-sm px-4 py-2">
+            <i class="fa fa-plus-circle"></i>
+            <span>Add New User</span>
+        </a>
+    </div>
+
+    <!-- Main Card Container -->
+    <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="bg-light text-uppercase fs-7 text-secondary tracking-wider border-bottom">
+                        <tr>
+                            <th class="ps-4 py-3" style="width: 50px;">S.No</th>
+                            <th class="py-3" style="width: 60px;">Avatar</th>
+                            <th class="py-3">User Details</th>
+                            <th class="py-3">Contact</th>
+                            <th class="py-3" style="width: 250px;">Assign Role</th>
+                            <th class="py-3">Status</th>
+                            <th class="py-3 text-center">Toggle State</th>
+                            <th class="py-3">Joined Date</th>
+                            <th class="pe-4 py-3 text-end" style="width: 140px;">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for user in users %}
+                        <tr class="border-bottom">
+                            <!-- S.No -->
+                            <td class="ps-4 fw-semibold text-muted">
+                                {{ forloop.counter }}
+                            </td>
+
+                            <!-- Avatar -->
+                            <td>
+                                <div class="rounded-circle bg-primary bg-opacity-10 text-primary d-flex align-items-center justify-content-center fw-bold shadow-sm" style="width: 40px; height: 40px; font-size: 0.95rem;">
+                                    {{ user.name|first|upper }}
+                                </div>
+                            </td>
+
+                            <!-- Name & Email -->
+                            <td>
+                                <div class="fw-bold text-dark mb-0">{{ user.name }}</div>
+                                <div class="text-muted small">{{ user.email }}</div>
+                            </td>
+
+                            <!-- Phone -->
+                            <td class="text-secondary fw-medium small">
+                                {{ user.phone|default:"N/A" }}
+                            </td>
+
+                            <!-- Inline Role Assignment Form -->
+                            <td>
+                                <form action="{% url 'assign_role' user.id %}" method="POST" class="d-flex align-items-center gap-2">
+                                    {% csrf_token %}
+                                    <select name="role_id" class="form-select form-select-sm shadow-sm" required>
+                                        <option value="" disabled {% if not user.role %}selected{% endif %}>Select Role</option>
+                                        {% for role in roles %}
+                                            <option value="{{ role.id }}" {% if user.role.id == role.id %}selected{% endif %}>
+                                                {{ role.name }}
+                                            </option>
+                                        {% endfor %}
+                                    </select>
+                                    <button type="submit" class="btn btn-sm btn-outline-primary px-2 text-nowrap shadow-sm" title="Save Role">
+                                        <i class="fa fa-check"></i>
+                                    </button>
+                                </form>
+                            </td>
+
+                            <!-- Status Badge -->
+                            <td>
+                                {% if user.is_active %}
+                                    <span class="badge bg-success bg-opacity-10 text-success border border-success border-opacity-25 px-2 py-1 rounded-pill fw-semibold">
+                                        <i class="fa fa-circle me-1 small"></i> Active
+                                    </span>
+                                {% else %}
+                                    <span class="badge bg-danger bg-opacity-10 text-danger border border-danger border-opacity-25 px-2 py-1 rounded-pill fw-semibold">
+                                        <i class="fa fa-circle me-1 small"></i> Inactive
+                                    </span>
+                                {% endif %}
+                            </td>
+
+                            <!-- Toggle Status Button -->
+                            <td class="text-center">
+                                <a href="{% url 'user-status' user.id %}"
+                                   class="btn btn-sm {% if user.is_active %}btn-outline-danger{% else %}btn-outline-success{% endif %} rounded-pill px-3 py-1 shadow-sm"
+                                   onclick="return confirm('Are you sure you want to change this user status?');">
+                                    {% if user.is_active %}
+                                        <i class="fa fa-user-slash me-1"></i> Deactivate
+                                    {% else %}
+                                        <i class="fa fa-user-check me-1"></i> Activate
+                                    {% endif %}
+                                </a>
+                            </td>
+
+                            <!-- Joined Date -->
+                            <td class="text-muted small">
+                                {{ user.date_joined|date:"d M Y" }}
+                            </td>
+
+                            <!-- Actions -->
+                            <td class="pe-4 text-end">
+                                <div class="btn-group gap-1" role="group">
+                                    <a href="{% url 'user_details' user.id %}" class="btn btn-sm btn-light text-info border rounded" title="View Details">
+                                        <i class="fa fa-eye"></i>
+                                    </a>
+                                    <a href="{% url 'edit_user_profile' user.id %}" class="btn btn-sm btn-light text-warning border rounded" title="Edit Profile">
+                                        <i class="fa fa-edit"></i>
+                                    </a>
+                                    <a href="{% url 'delete_account' user.id %}" class="btn btn-sm btn-light text-danger border rounded" title="Delete Account">
+                                        <i class="fa fa-trash"></i>
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="9" class="text-center py-5 text-muted">
+                                <div class="py-4">
+                                    <i class="fa fa-users fa-3x text-muted opacity-50 mb-3"></i>
+                                    <h5 class="fw-semibold text-secondary">No Users Found</h5>
+                                    <p class="small text-muted mb-3">Get started by adding your first system account.</p>
+                                    <a href="{% url 'create_user' %}" class="btn btn-sm btn-primary px-3">Add User</a>
+                                </div>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>`
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

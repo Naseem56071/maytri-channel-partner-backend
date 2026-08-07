@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+
+{% block title %}
+Delete Role
+{% endblock %}
+
+{% block page_title %}
+Delete Role
+{% endblock %}
+
+{% block content %}
+
+<div class="container">
+
+    <div class="card shadow">
+
+        <div class="card-header bg-danger text-white">
+
+            <h4 class="mb-0">
+                Delete Role
+            </h4>
+
+        </div>
+
+        <div class="card-body">
+
+            <h5>
+
+                Are you sure you want to delete
+
+                <strong>{{ role.name }}</strong> ?
+
+            </h5>
+
+            <p class="text-muted">
+                This action cannot be undone.
+            </p>
+
+            <form method="POST">
+
+                {% csrf_token %}
+
+                <button
+                    type="submit"
+                    class="btn btn-danger">
+
+                    <i class="fa fa-trash"></i>
+
+                    Yes, Delete
+
+                </button>
+
+                <a
+                    href="{% url 'role-list' %}"
+                    class="btn btn-secondary">
+
+                    Cancel
+
+                </a>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

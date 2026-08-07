@@ -1,0 +1,260 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Edit Role{% endblock %}
+
+{% block page_title %}
+Edit Role
+{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <div>
+            <h3 class="fw-bold mb-1">Edit Role</h3>
+            <p class="text-muted mb-0">
+                Update role details and assigned permissions.
+            </p>
+        </div>
+
+        <a href="{% url 'role-list' %}" class="btn btn-secondary">
+            <i class="fa fa-arrow-left"></i>
+            Back
+        </a>
+
+    </div>
+
+    <div class="card shadow-sm border-0">
+
+        <div class="card-body p-4">
+
+            <form method="POST">
+
+                {% csrf_token %}
+
+                <div class="row">
+
+                    <div class="col-md-6 mb-3">
+
+                        <label class="form-label fw-semibold">
+                            Role Name
+                        </label>
+
+                        <input
+                            type="text"
+                            name="name"
+                            class="form-control"
+                            value="{{ role.name }}"
+                            required>
+
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+
+                        <label class="form-label fw-semibold">
+                            Role Code
+                        </label>
+
+                        <input
+                            type="text"
+                            name="code"
+                            class="form-control"
+                            value="{{ role.code }}"
+                            required>
+
+                    </div>
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label class="form-label fw-semibold">
+                        Description
+                    </label>
+
+                    <textarea
+                        name="description"
+                        rows="3"
+                        class="form-control">{{ role.description }}</textarea>
+
+                </div>
+
+                <div class="mb-4">
+
+                    <div class="form-check">
+
+                        <input
+                            class="form-check-input"
+                            type="checkbox"
+                            name="is_active"
+                            id="is_active"
+                            {% if role.is_active %}checked{% endif %}>
+
+                        <label
+                            class="form-check-label"
+                            for="is_active">
+
+                            Active Role
+
+                        </label>
+
+                    </div>
+
+                </div>
+
+                <hr>
+
+                <h5 class="mb-3">
+                    Permissions
+                </h5>
+
+                <div class="row">
+
+                    {% regroup permissions by content_type.app_label as permission_groups %}
+
+                    {% for group in permission_groups %}
+
+                    <div class="col-lg-4 mb-4">
+
+                        <div class="card border h-100">
+
+                            <div class="card-header bg-warning">
+
+                                <strong>
+
+                                    {{ group.grouper|title }}
+
+                                </strong>
+
+                            </div>
+
+                            <div class="card-body">
+
+                                {% for permission in group.list %}
+
+                                <div class="form-check mb-2">
+
+                                    <input
+                                        class="form-check-input permission-checkbox"
+                                        type="checkbox"
+                                        name="permissions"
+                                        value="{{ permission.id }}"
+                                        id="permission{{ permission.id }}"
+
+                                        {% if permission in role.permissions.all %}
+                                            checked
+                                        {% endif %}
+                                    >
+
+                                    <label
+                                        class="form-check-label"
+                                        for="permission{{ permission.id }}">
+
+                                        {{ permission.name }}
+
+                                    </label>
+
+                                </div>
+
+                                {% endfor %}
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    {% endfor %}
+
+                </div>
+
+                <div class="mt-3">
+
+                    <button
+                        type="button"
+                        class="btn btn-outline-primary"
+                        id="selectAll">
+
+                        <i class="fa fa-check-double"></i>
+
+                        Select All
+
+                    </button>
+
+                    <button
+                        type="button"
+                        class="btn btn-outline-danger"
+                        id="unselectAll">
+
+                        <i class="fa fa-times"></i>
+
+                        Unselect All
+
+                    </button>
+
+                </div>
+
+                <hr>
+
+                <div class="text-end">
+
+                    <a
+                        href="{% url 'role-list' %}"
+                        class="btn btn-light">
+
+                        Cancel
+
+                    </a>
+
+                    <button
+                        type="submit"
+                        class="btn btn-warning">
+
+                        <i class="fa fa-save"></i>
+
+                        Update Role
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
+
+{% block js %}
+
+<script>
+
+document.getElementById("selectAll").addEventListener("click", function(){
+
+    document.querySelectorAll(".permission-checkbox").forEach(function(item){
+
+        item.checked = true;
+
+    });
+
+});
+
+document.getElementById("unselectAll").addEventListener("click", function(){
+
+    document.querySelectorAll(".permission-checkbox").forEach(function(item){
+
+        item.checked = false;
+
+    });
+
+});
+
+</script>
+
+{% endblock %}

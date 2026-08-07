@@ -1,0 +1,356 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}
+Create Account | Modern UI
+{% endblock %}
+
+{% block guest_content %}
+<style>
+    :root {
+        --auth-primary: #4f46e5;
+        --auth-primary-hover: #4338ca;
+        --auth-bg: #f8fafc;
+    }
+
+    body {
+        background-color: var(--auth-bg);
+    }
+
+    .auth-wrapper {
+        min-height: 85vh;
+        display: flex;
+        align-items: center;
+    }
+
+    .auth-card {
+        background: #ffffff;
+        border: none;
+        border-radius: 1rem;
+        box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+        overflow: hidden;
+    }
+
+    .auth-sidebar {
+        background: linear-gradient(135deg, #4f46e5 0%, #3b82f6 100%);
+        color: white;
+        padding: 3rem;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+
+    .form-control,
+    .form-select {
+        padding: 0.75rem 1rem;
+        font-size: 0.95rem;
+        border-radius: 0.5rem;
+        border: 1px solid #cbd5e1;
+        background-color: #f8fafc;
+        transition: all 0.2s ease-in-out;
+    }
+
+    .form-control:focus,
+    .form-select:focus {
+        border-color: var(--auth-primary);
+        box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
+        background-color: #ffffff;
+    }
+
+    .form-label {
+        font-weight: 600;
+        font-size: 0.85rem;
+        color: #475569;
+        margin-bottom: 0.4rem;
+    }
+
+    .btn-auth-primary {
+        background-color: var(--auth-primary);
+        border-color: var(--auth-primary);
+        padding: 0.75rem 1.5rem;
+        font-weight: 600;
+        border-radius: 0.5rem;
+        transition: background-color 0.2s;
+    }
+
+    .btn-auth-primary:hover {
+        background-color: var(--auth-primary-hover);
+        border-color: var(--auth-primary-hover);
+    }
+
+    .section-title {
+        font-size: 1.1rem;
+        font-weight: 700;
+        color: #1e293b;
+        border-bottom: 2px solid #f1f5f9;
+        padding-bottom: 0.5rem;
+        margin-top: 1.5rem;
+        margin-bottom: 1rem;
+    }
+</style>
+
+<div class="container auth-wrapper py-5">
+    <div class="row justify-content-center w-100 m-0">
+        <div class="col-xl-11">
+            <div class="card auth-card">
+                <div class="row g-0">
+                    <!-- Left Brand / Info Panel -->
+                    <div class="col-lg-4 auth-sidebar d-none d-lg-flex">
+                        <div class="mb-4">
+                            <span class="badge bg-white text-primary px-3 py-2 rounded-pill fw-bold mb-3">Secure
+                                Portal</span>
+                            <h2 class="fw-bold mb-3">Join Our Platform Today</h2>
+                            <p class="text-white-50 mb-0">Create your account to unlock seamless access, secure
+                                authentication, and personalized tools.</p>
+                        </div>
+                        <div class="mt-auto">
+                            <p class="small text-white-50 mb-0">&copy; 2026 Maytri. All rights reserved.</p>
+                        </div>
+                    </div>
+
+                    <!-- Right Form Container -->
+                    <div class="col-lg-8 p-4 p-md-5">
+                        <div class="mb-4">
+                            <h3 class="fw-bold text-dark">Create Account</h3>
+                            <p class="text-muted small">Please fill in all the required details to register your
+                                account.</p>
+                        </div>
+
+                        <!-- Standard Django Form Action -->
+                        <form method="POST" action="" id="registerForm">
+                            {% csrf_token %}
+
+                            <!-- Section: Personal Information -->
+                            <div class="section-title">Personal Details</div>
+                            <div class="row">
+                                <div class="col-md-3 mb-3">
+                                    <label class="form-label">Title</label>
+                                    <select class="form-select" name="title" required>
+                                        <option value="">Select</option>
+                                        <option value="Mr">Mr</option>
+                                        <option value="Mrs">Mrs</option>
+                                        <option value="Ms">Ms</option>
+                                        <option value="Dr">Dr</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-9 mb-3">
+                                    <label class="form-label">Full Name</label>
+                                    <input type="text" class="form-control" name="name" placeholder="John Doe" required>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Email Address</label>
+                                    <input type="email" class="form-control" name="email" placeholder="name@example.com"
+                                        required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Mobile Number</label>
+                                    <div class="input-group">
+                                        <input type="text" class="form-control" id="phone" name="phone" maxlength="10"
+                                            placeholder="10-digit number" required>
+                                        <!-- Changed to normal form submission triggers or simulation buttons -->
+                                        <button class="btn btn-outline-primary" type="button" id="sendOTP">Send
+                                            OTP</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">OTP Verification Code</label>
+                                    <div class="input-group">
+                                        <input type="text" class="form-control" id="otp" name="otp"
+                                            placeholder="Enter 6-digit OTP">
+                                        <button type="button" class="btn btn-success" id="verifyOTP">Verify</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Section: Security -->
+                            <div class="section-title">Security Settings</div>
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Password</label>
+                                    <input type="password" id="password" name="password" class="form-control"
+                                        placeholder="Min 8 characters" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Confirm Password</label>
+                                    <input type="password" id="confirm_password" name="confirm_password"
+                                        class="form-control" placeholder="Re-enter password" required>
+                                </div>
+                            </div>
+
+                            <!-- Section: Verification & Identity -->
+                            <div class="section-title">Identification & Occupation</div>
+                            <div class="row">
+                                <!-- <div class="col-md-4 mb-3">
+                                    <label class="form-label">PAN Number</label>
+                                    <input type="text" name="pan" class="form-control text-uppercase" maxlength="10"
+                                        placeholder="ABCDE1234F">
+                                </div>
+                                <div class="col-md-4 mb-3">
+                                    <label class="form-label">Aadhaar Number</label>
+                                    <input type="text" name="aadhar" class="form-control" maxlength="12"
+                                        placeholder="12-digit number">
+                                </div> -->
+                                <div class="col-md-4 mb-3">
+                                    <label class="form-label">Occupation</label>
+                                    <input type="text" class="form-control" name="occupation"
+                                        placeholder="e.g. Engineer">
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Registration Number</label>
+                                    <input type="text" class="form-control" name="registration_number">
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Company Name</label>
+                                    <input type="text" class="form-control" name="company_name">
+                                </div>
+                            </div>
+
+                            <!-- Section: Address Details -->
+                            <div class="section-title">Address Information</div>
+                            <div class="row">
+                                <div class="col-md-12 mb-3">
+                                    <label class="form-label">Street Address</label>
+                                    <textarea class="form-control" rows="2" name="address"
+                                        placeholder="Full street address"></textarea>
+                                </div>
+                                <div class="col-md-4 mb-3">
+                                    <label class="form-label">House / Flat / Company</label>
+                                    <input type="text" class="form-control" name="house_flat_company">
+                                </div>
+                                <div class="col-md-4 mb-3">
+                                    <label class="form-label">Street</label>
+                                    <input type="text" class="form-control" name="street">
+                                </div>
+                                <div class="col-md-4 mb-3">
+                                    <label class="form-label">Country</label>
+                                    <input type="text" class="form-control" name="country">
+                                </div>
+                                <div class="col-md-4 mb-3">
+                                    <label class="form-label">State / Region</label>
+                                    <input type="text" class="form-control" name="state_region">
+                                </div>
+                                <div class="col-md-4 mb-3">
+                                    <label class="form-label">City</label>
+                                    <input type="text" class="form-control" name="city">
+                                </div>
+                                <div class="col-md-4 mb-3">
+                                    <label class="form-label">ZIP / Pincode</label>
+                                    <input type="text" class="form-control" name="zip_pincode">
+                                </div>
+                            </div>
+
+                            <div class="d-grid mt-4">
+                                <button type="submit" class="btn btn-auth-primary btn-lg text-white shadow-sm">
+                                    Create Account
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+{% block js %}
+<script>
+    // Helper function to get CSRF token from Django cookies/template
+    function getCookie(name) {
+        let cookieValue = null;
+        if (document.cookie && document.cookie !== '') {
+            const cookies = document.cookie.split(';');
+            for (let i = 0; i < cookies.length; i++) {
+                const cookie = cookies[i].trim();
+                if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                    cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                    break;
+                }
+            }
+        }
+        return cookieValue;
+    }
+    const csrftoken = getCookie('csrftoken') || document.querySelector('[name=csrfmiddlewaretoken]').value;
+
+    // 1. Send OTP Handler
+    document.getElementById("sendOTP").onclick = function () {
+        let phone = document.getElementById("phone").value;
+        if (!/^[6-9]\d{9}$/.test(phone)) {
+            alert("Enter a valid 10-digit mobile number.");
+            return;
+        }
+
+        fetch("{% url 'send_otp' %}", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                "X-CSRFToken": csrftoken
+            },
+            body: JSON.stringify({ phone: phone })
+        })
+            .then(res => res.json())
+            .then(data => {
+                alert(data.message);
+                if (data.status) {
+                    console.log("OTP Request Successful for:", phone);
+                }
+            })
+            .catch(err => console.error("Error:", err));
+    };
+
+    // 2. Verify OTP Handler
+    document.getElementById("verifyOTP").addEventListener("click", function () {
+        let phone = document.getElementById("phone").value;
+        let otp = document.getElementById("otp").value;
+
+        if (!phone || !otp) {
+            alert("Please enter both phone number and OTP code.");
+            return;
+        }
+
+        fetch("{% url 'verify_otp' %}", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                "X-CSRFToken": csrftoken
+            },
+            body: JSON.stringify({ phone: phone, otp: otp })
+        })
+            .then(res => res.json())
+            .then(data => {
+                alert(data.message);
+                if (data.status) {
+                    console.log("Phone verified successfully.");
+                }
+            })
+            .catch(err => console.error("Error:", err));
+    });
+
+    // 3. Register Form Submit Validation
+    document.getElementById("registerForm").addEventListener("submit", function (e) {
+        let password = document.getElementById("password").value;
+        let confirm = document.getElementById("confirm_password").value;
+
+        if (password.length < 8) {
+            alert("Password must contain a minimum of 8 characters.");
+            e.preventDefault();
+            return;
+        }
+
+        if (password !== confirm) {
+            alert("Passwords do not match.");
+            e.preventDefault();
+            return;
+        }
+    });
+</script>
+{% endblock %}
